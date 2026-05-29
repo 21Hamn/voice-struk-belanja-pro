@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Voice POS Pro</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style media="print">
+    body * { visibility: hidden !important; }
+    #receipt-panel, #receipt-panel * { visibility: visible !important; }
+    #receipt-panel { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; border: 0; background: white; }
+    #receipt-panel table, #receipt-panel .screen-only { display: none !important; }
+    #receipt-plain { display: block !important; font-family: monospace; border: 0; background: white; padding: 0; }
+  </style>
+</head>
+<body>
+  <h1>Voice POS Pro</h1>
+  <div class="grid">
+    <main>
+      <section id="voice-controls" class="card">
+        <h2>Voice Controls</h2>
+        <button id="ptt">Tahan untuk Bicara</button>
+        <div id="voice-mode-options" class="voice-mode-options">
+          <label><input type="radio" name="voice-input-mode" id="voice-mode-hold" value="hold" checked> Hold</label>
+          <label><input type="radio" name="voice-input-mode" id="voice-mode-toggle" value="toggle"> Toggle</label>
+          <small id="voice-mode-help">Mode Hold: tekan dan tahan tombol, lepas untuk mengirim suara.</small>
+          <label class="browser-fallback-line"><input type="checkbox" id="browser-fallback" checked> Fallback detektor suara browser</label>
+        </div>
+
+        <div id="voice-live-monitor" class="voice-live-monitor">
+          <h3>Live Text & Audio Spectrum</h3>
+          <div class="live-text-box">
+            <div><b>Live:</b> <span id="voice-live-raw">menunggu suara...</span></div>
+            <div><b>Koreksi:</b> <span id="voice-live-corrected">-</span></div>
+          </div>
+          <canvas id="voice-spectrum" width="700" height="120"></canvas>
+          <div class="voice-level-row">
+            <progress id="voice-level-meter" max="1" value="0"></progress>
+            <span id="voice-level-label">sunyi</span>
+          </div>
+        </div>
+
+        <p>Status: <span id="status" class="badge">idle</span></p>
+        <p class="voice-debug-wrap">Voice debug: <span id="voice-debug">menunggu input</span></p>
+        <button id="reset" class="secondary">Reset Struk</button>
+        <button id="print">Cetak & Simpan</button>
+      </section>
+
+      <section id="receipt-panel" class="card">
+        <h2>Struk</h2>
+        <table class="screen-only">
+          <thead><tr><th>Nama</th><th>Qty</th><th>Unit</th><th>Harga</th><th>Subtotal</th><th></th></tr></thead>
+          <tbody id="receipt-body"></tbody>
+        </table>
+        <p>Total: <b id="total">Rp 0</b></p>
+        <p>Pembayaran: <b id="payment">Rp 0</b></p>
+        <p>Kembalian: <b id="change">Rp 0</b></p>
+        <pre id="receipt-plain"></pre>
+      </section>
+
+      <section id="transcript-panel" class="card">
+        <h2>Transkripsi & Penyunting Kata</h2>
+        <form id="manual-command-form" class="manual-detector">
+          <label for="manual-command"><b>Detektor Teks Manual</b></label>
+          <div class="form-row">
+            <input id="manual-command" placeholder="contoh: tambahkan gula satu kilogram">
+            <button type="submit">Deteksi & Masukkan</button>
+          </div>
+          <small>Gunakan ini untuk mengetes parser tanpa mikrofon. Contoh: gula dua kilo, dibayar lima puluh ribu, cetak struk.</small>
+        </form>
+        <p>Mentah:</p>
+        <pre id="raw-text"></pre>
+        <p>Setelah koreksi:</p>
+        <pre id="corrected-text"></pre>
+        <p>Intent terdeteksi:</p>
+        <pre id="intent-debug"></pre>
+        <form id="correction-form">
+          <div class="form-row">
+            <input id="wrong" placeholder="kata salah" required>
+            <input id="correct" placeholder="kata benar" required>
+          </div>
+          <select id="mode">
+            <option value="phrase">phrase</option>
+            <option value="exact">exact</option>
+          </select>
+          <button>Simpan Koreksi</button>
+        </form>
+      </section>
+    </main>
+
+    <aside>
+      <section id="inventory-panel" class="card">
+        <h2>Inventory</h2>
+        <table>
+          <thead><tr><th>Nama</th><th>Satuan</th><th>Harga Jual</th><th>Modal</th><th>Stok</th><th>Alert</th></tr></thead>
+          <tbody id="inventory-body"></tbody>
+        </table>
+        <h3>Tambah Produk</h3>
+        <form id="product-form">
+          <div class="form-row"><input name="name" placeholder="nama" required><input name="unit" placeholder="unit" required></div>
+          <div class="form-row"><input name="price" type="number" placeholder="harga jual" required><input name="cost_price" type="number" placeholder="modal" required></div>
+          <div class="form-row"><input name="stock" type="number" placeholder="stok"><input name="min_stock" type="number" placeholder="min stock"></div>
+          <input name="category" placeholder="kategori">
+          <button>Tambah</button>
+        </form>
+      </section>
+
+      <section id="csv-panel" class="card">
+        <h2>Import / Export CSV</h2>
+        <p>
+          <a href="/exports/products.csv">Download products.csv</a><br>
+          <a href="/exports/sales_history.csv">Download sales_history.csv</a><br>
+          <a href="/exports/financial_statement.csv">Download financial_statement.csv</a>
+        </p>
+        <form id="csv-form">
+          <input type="file" name="file" accept=".csv">
+          <button type="button">Preview CSV</button>
+        </form>
+        <pre id="csv-preview"></pre>
+      </section>
+
+      <section id="noise-guard-panel" class="card">
+        <h2>Noise Guard</h2>
+        <label><input id="noise-active" type="checkbox"> Aktifkan Noise Guard</label><br>
+        <label><input id="noise-prefix" type="checkbox"> Wajib awali “kasir”</label>
+        <h3>10 input terakhir ditolak</h3>
+        <ol id="noise-log"></ol>
+      </section>
+
+      <section id="mic-preview-panel" class="card">
+        <h2>Mic Preview</h2>
+        <button id="open-mic">Buka Mic Preview</button>
+        <canvas id="waveform" width="600" height="200"></canvas>
+        <progress id="vu-meter" max="1" value="0"></progress>
+        <p>Level: <span id="vu-label">sunyi</span></p>
+      </section>
+    </aside>
+  </div>
+
+  <script src="/js/nominal_parser.js"></script>
+  <script src="/js/fuzzy.js"></script>
+  <script src="/js/intent_parser.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

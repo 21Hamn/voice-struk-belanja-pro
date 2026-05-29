@@ -1,0 +1,31 @@
+[
+  {
+    "transactionId": "1780051026267",
+    "datetime": "2026-05-29T10:37:06.267Z",
+    "items": [
+      {
+        "productId": "gula",
+        "name": "gula",
+        "qty": 1,
+        "unit": "kg",
+        "price": 16000,
+        "cost_price": 12000,
+        "subtotal": 16000,
+        "cogs": 12000
+      },
+      {
+        "productId": "mie_instan",
+        "name": "mie instan",
+        "qty": 100,
+        "unit": "bungkus",
+        "price": 3500,
+        "cost_price": 2800,
+        "subtotal": 350000,
+        "cogs": 280000
+      }
+    ],
+    "total": 366000,
+    "payment": 500000,
+    "change": 134000
+  }
+]

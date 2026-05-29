@@ -1,0 +1,96 @@
+[
+  {
+    "id": "gula",
+    "name": "gula",
+    "unit": "kg",
+    "price": 16000,
+    "cost_price": 12000,
+    "aliases": [
+      "gula pasir",
+      "gula putih"
+    ],
+    "category": "sembako",
+    "stock": 49,
+    "min_stock": 5
+  },
+  {
+    "id": "beras",
+    "name": "beras",
+    "unit": "kg",
+    "price": 15000,
+    "cost_price": 12000,
+    "aliases": [
+      "beras putih"
+    ],
+    "category": "sembako",
+    "stock": 100,
+    "min_stock": 10
+  },
+  {
+    "id": "minyak",
+    "name": "minyak",
+    "unit": "liter",
+    "price": 18000,
+    "cost_price": 14500,
+    "aliases": [
+      "minyak goreng"
+    ],
+    "category": "sembako",
+    "stock": 30,
+    "min_stock": 5
+  },
+  {
+    "id": "telur",
+    "name": "telur",
+    "unit": "kg",
+    "price": 28000,
+    "cost_price": 23000,
+    "aliases": [
+      "telor"
+    ],
+    "category": "sembako",
+    "stock": 40,
+    "min_stock": 5
+  },
+  {
+    "id": "mie_instan",
+    "name": "mie instan",
+    "unit": "bungkus",
+    "price": 3500,
+    "cost_price": 2800,
+    "aliases": [
+      "mi instan",
+      "mie",
+      "indomie"
+    ],
+    "category": "sembako",
+    "stock": 100,
+    "min_stock": 20
+  },
+  {
+    "id": "kopi",
+    "name": "kopi",
+    "unit": "sachet",
+    "price": 2000,
+    "cost_price": 1400,
+    "aliases": [
+      "kopi sachetan"
+    ],
+    "category": "minuman",
+    "stock": 100,
+    "min_stock": 10
+  },
+  {
+    "id": "susu",
+    "name": "susu",
+    "unit": "liter",
+    "price": 20000,
+    "cost_price": 16000,
+    "aliases": [
+      "susu cair"
+    ],
+    "category": "minuman",
+    "stock": 20,
+    "min_stock": 3
+  }
+]

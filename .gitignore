@@ -1,0 +1,10 @@
+cat > .gitignore << 'EOF'
+node_modules/
+local_stt/.venv/
+local_stt/*.log
+backups/
+patch_backups/
+.stt_pid
+.env
+.DS_Store
+EOF

@@ -1,0 +1,20 @@
+{
+  "name": "voice-struk-belanja-pro",
+  "version": "1.0.0",
+  "description": "Voice POS struk belanja lokal dengan STT Whisper dan Express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test:nominal": "node tests/test_nominal.js",
+    "test:intent": "node tests/test_intent.js",
+    "test:fuzzy": "node tests/test_fuzzy.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "multer": "^1.4.5-lts.1"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
